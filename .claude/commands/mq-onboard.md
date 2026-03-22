@@ -23,7 +23,19 @@ Tell the user what's about to happen:
 
 ---
 
-### Step 1 — Check Python version
+### Step 1 — Create required local directories
+
+These directories are git-ignored (not in the repo) but are needed for the pipeline to write its output:
+
+```bash
+mkdir -p cache logs output input
+```
+
+Confirm all four directories exist, then proceed.
+
+---
+
+### Step 2 — Check Python version
 
 ```bash
 python3 --version
@@ -33,7 +45,7 @@ If Python < 3.8, stop and tell the user to install Python 3.8+.
 
 ---
 
-### Step 2 — Install dependencies
+### Step 3 — Install dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -43,7 +55,7 @@ Confirm both `requests` and `openpyxl` installed successfully.
 
 ---
 
-### Step 3 — Check for Perplexity API key
+### Step 4 — Check for Perplexity API key
 
 ```bash
 echo $PERPLEXITY_API_KEY
@@ -58,7 +70,7 @@ If set, confirm: "✅ PERPLEXITY_API_KEY is set."
 
 ---
 
-### Step 4 — Check for input Excel
+### Step 5 — Check for input Excel
 
 ```bash
 ls input/
@@ -72,7 +84,7 @@ If it exists, confirm: "✅ Input Excel found."
 
 ---
 
-### Step 5 — Extract questions
+### Step 6 — Extract questions
 
 ```bash
 python3 scripts/extract_qa.py input/TKE_MQ_2026.xlsx --sheet "$ARGUMENTS"
@@ -84,7 +96,7 @@ After running, check that `cache/qa_<sheet>.json` was created and report how man
 
 ---
 
-### Step 6 — Run iterative answer generation
+### Step 7 — Run iterative answer generation
 
 Tell the user this step takes ~20–30 minutes and will run in the background.
 
@@ -105,7 +117,7 @@ After completion, report:
 
 ---
 
-### Step 7 — Polish step (human + Claude required)
+### Step 8 — Polish step (human + Claude required)
 
 Explain the situation honestly:
 
@@ -143,7 +155,7 @@ If the user wants to skip for now:
 
 ---
 
-### Step 8 — Build final Excel
+### Step 9 — Build final Excel
 
 Only run this after `cache/polished_<sheet>.json` exists.
 
@@ -169,7 +181,7 @@ Report the output file path and confirm it was created successfully.
 
 ---
 
-### Step 9 — Final summary
+### Step 10 — Final summary
 
 Print a summary table:
 
